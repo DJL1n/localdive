@@ -761,6 +761,8 @@ _SHORTCUTS = (
             "select_all": ("mod", "a"),
             "new_tab": ("mod", "t"),
             "close_tab": ("mod", "w"),
+            "next_tab": ("ctrl", "tab"),
+            "previous_tab": ("ctrl", "shift", "tab"),
             "reload": ("mod", "r"),
         }.items()
     ),
@@ -977,6 +979,8 @@ _JAPANESE: tuple[tuple[str, Command | Callable[[_Language, Part], Made]], ...] =
             "select_all": ("mod", "a"),
             "new_tab": ("mod", "t"),
             "close_tab": ("mod", "w"),
+            "next_tab": ("ctrl", "tab"),
+            "previous_tab": ("ctrl", "shift", "tab"),
             "reload": ("mod", "r"),
         }.items()
     ),
