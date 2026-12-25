@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import math
 import os
 import platform
 import queue
@@ -836,10 +837,19 @@ def gpu_memory_gb() -> float:
             timeout=2,
             check=False,
         )
-        values = [float(line.strip()) for line in result.stdout.splitlines() if line.strip()]
-        return max(values, default=0.0) / 1024
-    except (OSError, ValueError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired):
         return 0.0
+    if result.returncode != 0:
+        return 0.0
+    values: list[float] = []
+    for line in result.stdout.splitlines():
+        try:
+            value = float(line.strip())
+        except ValueError:
+            continue
+        if math.isfinite(value) and value > 0:
+            values.append(value)
+    return max(values, default=0.0) / 1024
 
 
 def _computer() -> tuple[float, float, bool]:
