@@ -336,6 +336,14 @@ hesap makinesini aç                                  => open hesap makinesi
 Hesap makinesini açabilir misin                      => open Hesap makinesi
 example.com'a git                                    => go to https://example.com
 example.com'u aç                                     => go to https://example.com
+Ayarlar’ı aç                                         => open Ayarlar
+chrome’u aç youtube.com’a git                        => open chrome | go to https://youtube.com
+YouTube’da kedi ara                                  => go to https://www.youtube.com/results?search_query=kedi
+Ctrl+S’ye bas                                        => press ctrl+s
+Spotify’dan çık                                      => close Spotify
+Open McDonald’s                                      => open McDonald’s
+Type don’t panic                                     => type "don’t panic"
+ouvre l’application Notes                            => open application Notes
 İndirilenler'e git                                   => open İndirilenler
 Ayarlar'ı aç, sonra Görünüm'e tıkla ve karanlık modu aç => open Ayarlar | click Görünüm | turn on karanlık mod
 Ayarları açıp Görünüm'e tıkla                        => open Ayarlar | click Görünüm
