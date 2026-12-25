@@ -561,6 +561,12 @@ def _terminal_confirm(prompt: str) -> bool:
 _MAX_STEPS = typer.Option(
     None, "--max-steps", min=1, max=200, help="Override the configured step limit for this task."
 )
+_MAX_SECONDS = typer.Option(
+    None,
+    "--max-seconds",
+    min=0,
+    help="Override the configured time limit for this task, in seconds. 0 removes the limit.",
+)
 _APP = typer.Option(
     None,
     "--app",
@@ -583,6 +589,7 @@ def _run_task(
     verbose: bool,
     linger: bool,
     app: str | None = None,
+    max_seconds: float | None = None,
 ) -> bool:
     """Run one request with live output. Returns whether a pointer could be drawn."""
     api.configure(config)
@@ -599,7 +606,9 @@ def _run_task(
                 max_steps = int(config.get("max_steps", 25))
             # Only a scoped task names its app, so a plain task keeps the old call.
             scope = {"app": app} if app else {}
-            result = api.run_task(request, mode=mode, max_steps=max_steps, **scope)
+            # Left out when not given, so the configured max_seconds applies.
+            budget = {} if max_seconds is None else {"max_seconds": max_seconds}
+            result = api.run_task(request, mode=mode, max_steps=max_steps, **scope, **budget)
         _exit_with_error(result)
         summary = str(result.get("summary") or "Done")
         if summary not in said:
@@ -640,6 +649,7 @@ def do(
     planner: str | None = typer.Option(None, "--planner", help="Planner: decision or llm."),
     decider: str | None = typer.Option(None, "--decider", help="Catalog name or raw Ollama tag."),
     max_steps: int | None = _MAX_STEPS,
+    max_seconds: float | None = _MAX_SECONDS,
     app: str | None = _APP,
     verbose: bool = _VERBOSE,
 ) -> None:
@@ -657,6 +667,7 @@ def do(
         verbose=verbose,
         linger=show,
         app=_app_name(app),
+        max_seconds=max_seconds,
     )
     if show and not drawn:
         typer.echo(HEADLESS_POINTER_HINT)
@@ -670,6 +681,7 @@ def run(
     profile: str | None = typer.Option(None, "--profile", help="Use this model profile once."),
     decider: str | None = typer.Option(None, "--decider", help="Catalog name or raw Ollama tag."),
     max_steps: int | None = _MAX_STEPS,
+    max_seconds: float | None = _MAX_SECONDS,
     app: str | None = _APP,
     verbose: bool = _VERBOSE,
 ) -> None:
@@ -683,6 +695,7 @@ def run(
         verbose=verbose,
         linger=True,
         app=_app_name(app),
+        max_seconds=max_seconds,
     )
 
 
